@@ -5,5 +5,20 @@
 }
 
 .comida-container {
-  /* Estilos para el contenedor de la lista */
+ display: grid;
+ margin: 50px;
+ gap: 40px;
+ background-color: aliceblue;
+ border-radius: 8px;
+ margin-top: 20px;
+ grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.card{
+  background-color: rgb(175, 230, 230);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0,1);
+  flex-direction: column;
+  gap: 6px;
 }
