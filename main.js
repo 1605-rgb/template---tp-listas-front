@@ -14,4 +14,31 @@ fetch('./data/comidas.json')          // Ruta al archivo JSON
 
 let comidas = [];
 
-const container = document.getElementById('comidaContainer');
+  const container = document.getElementById('comidaContainer');
+  function mostrarComidas(){
+    comidas.forEach( comida => {
+      comidasContainer.innerHTML +=
+      `
+      <article class="card">
+        <h2>${comida.nombre}</h2>
+        <p>${comida.provincia}</p>
+        <span class="categoria">${comida.categoria}</span>
+        <ul>
+        ${comida.ingredientes.map(ingrediente => `<li>${ingrediente}</li>`).join('')}
+        </ul>
+      </article>
+      `
+    })
+  }
+  
+  
+  const agregarComidaForm = document.getElementById("agregarComidaForm")
+  agregarComidaForm.addEventListener("submit", (event) => {
+    alert("Su comida fue guardada");
+  })
+
+ 
+ 
+  const agregarComidaForm = document.getElementById("agregarComidaForm")
+  agregarComidaForm 
+  
