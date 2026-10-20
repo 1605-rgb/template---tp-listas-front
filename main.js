@@ -38,8 +38,16 @@ let comidas = [];
     alert("Su comida fue guardada");
     event.preventDefault()
  })
+  const ingredientesinputs = document.querySelector
+  let ingredientes = []
 
- let nuevaComida={
+  ingredientesinputs.forEach (input = ) {
+    ingredientes.push(input.value); 
+  }
+ 
+ 
+ 
+  let nuevaComida={
   nombre:event.target.nombre.value, 
   categoria:event.target.categoria.value, 
   ingredientes:event.target.ingrediente.value, 
@@ -57,11 +65,7 @@ mostrarComidas(comidas)
   const busqueda = document.getElementById("buscador")
   
   
-  
-  
-  
-  
-  function filtrar() {
+   function filtrar() {
     let comidasFiltradas = comidas.filter(comida =>{
       return comida.categoria.includes(filtroCategoria.value)
             &&comida.provincia.includes(filtroCategoria.value)
@@ -81,13 +85,23 @@ mostrarComidas(comidas)
   
   })
   mostrarComidas(comidasFiltradas)
-  
-  
   }
-  
- filtroCategoria.addEventListener("change", filtrar)
+  filtroCategoria.addEventListener("change", filtrar)
   filtroProvincia.addEventListener("change", filtrar)
   busqueda.addEventListener("input", buscar)
+
+  const agregarIngrediente8tn = document.getElementById("agregarIngrediente")
+  const ingredientesContainer = document.querySelector(".contenedor-ingredientes")
+
+  agregarIngrediente8tn. addEventListener("click", () => {
+
+    ingredientesContainer. indexhtml += ' 
+      <input type= "text" class= "ingrediente" placeholder = "Ingrediente" required
+
+  })
+  
+  
+  
   
   
   
