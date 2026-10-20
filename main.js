@@ -96,9 +96,18 @@ mostrarComidas(comidas)
   agregarIngrediente8tn. addEventListener("click", () => {
 
     ingredientesContainer. indexhtml += ' 
-      <input type= "text" class= "ingrediente" placeholder = "Ingrediente" required
+      <input type= "text" class= "ingrediente" placeholder = "Ingrediente" required 
 
   })
+
+  function actualizarFiltros (){
+   let categorias = []
+
+   comidas.forEach(comida =>) {
+    categorias.push(comida.categoria)
+   }
+
+  }
   
   
   
