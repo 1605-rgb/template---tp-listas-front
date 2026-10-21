@@ -7,58 +7,55 @@
     <link rel="stylesheet" href="style.css"> 
 </head>
 <body>
+
+  <header class="filtros"> 
+      <input type="search" id="buscador" placeholder="Buscar por nombre, provincia, categoría..."> 
    
-  <header class = "filtros" > 
-      <input type="search" id="buscador" placeholder="Buscar por nombre, provincia, categoria"> 
-   
-      <select id="filtroCategoría">
-          <option value=""> Todas las categorías</option> 
-          <option value="Parrilla"> parrilla</option> 
-          <option value="Horno"> Horno</option> 
-          <option value="Guiso"> Guiso</option> 
-          <option value="Frito"> Frito</option> 
- </select>
+      <select id="filtroCategoria">
+          <option value="">Todas las categorías</option> 
+          <option value="Parrilla">Parrilla</option> 
+          <option value="Horno">Horno</option> 
+          <option value="Guiso">Guiso</option> 
+          <option value="Frito">Frito</option> 
+      </select>
 
       <select id="filtroProvincia"> 
-          <option value=""> Todas las Provincias </option>
-          <option value="Buenos Aires"> Buenos Aires </option>
-          <option value="Córdoba"> Córdoba </option>
-          <option value="Entre Ríos"> Entre Ríos </option>
-          <option value="Jujuy"> Jujuy </option>
-          <option value="Salta"> Jujuy </option>
-          <option value="Santa Fe"> Santa Fe </option>
-          <option value="Tucumán"> Tucumán</option>
- </select>
+          <option value="">Todas las Provincias</option>
+          <option value="Buenos Aires">Buenos Aires</option>
+          <option value="Córdoba">Córdoba</option>
+          <option value="Entre Ríos">Entre Ríos</option>
+          <option value="Jujuy">Jujuy</option>
+          <option value="Salta">Salta</option>
+          <option value="Santa Fe">Santa Fe</option>
+          <option value="Tucumán">Tucumán</option>
+      </select>
+  </header>
 
-    </header>
+  <main class="comida-container" id="comidaContainer"></main>    
 
-    <main class="comida-container" id="comidaContainer">
+  <section class="addFood">
+    <form id="agregarComidaForm">
+      <h2>Agregar comida</h2>
+      
+      <label for="nombre">Nombre comida</label>
+      <input id="nombre" placeholder="Nombre de la comida" required>
 
-    </main>     
+      <label for="provincia">Provincia</label>
+      <input id="provincia" placeholder="Provincia" required>
 
-    <section class="addFood">
-  <form id="agregarComidaForm">
-  <h2> Agregar comida </h2>
-  <label for="nombre">Nombre comida</label>
-  <input id="nombre" placeholder="Nombre de la comida"></input>
+      <label for="categoria">Categoría</label>
+      <input id="categoria" placeholder="Categoría" required>
 
-  <label for="provincia"> Categoría </label>
-  <input id="provincia" placeholder="Provincia"></input>
+      <label>Ingredientes:</label>
+      <div class="contenedor-ingredientes" id="contenedorIngredientes">
+          <input type="text" class="ingrediente" placeholder="Ingrediente" required>
+      </div>
 
-  <label for="categoria">Categoría</label>
-  <input id="categoria" placeholder="Categoría"></input>
+      <button type="button" id="agregarIngrediente">Agregar ingrediente</button>
+      <button type="submit">Agregar Comida</button>
+    </form>
+  </section>
 
-  <label for="ingredientes">Ingredientes (separados por coma):</label>
-<div class="contenedor-ingredientes">
-    <input type="text" class="ingrediente" id="ingredientes" placeholder="Ingredientes">
-</div>
-
-<button type="button" id="agregarIngrediente">Agregar ingrediente</button>
-<button type="submit">Agregar</button>
-</form>
-</section>
-
-    <script type="module" src="./main.js"></script>
+  <script src="./main.js"></script>
 </body>
 </html>
-
