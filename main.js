@@ -37,9 +37,9 @@ let comidas = [];
   
   const agregarComidaForm = document.getElementById("agregarComidaForm")
  
-  agregarComidaForm.addEventListener("submit", (event) => {
+  agregarComidaForm.addEventListener"submit", (event) => 
     event.preventDefault()
- })
+
   const inputsIngredientes = document.querySelectorAll(".ingrediente") ; 
   let ingredientes = []
   inputsIngredientes.forEach (input =>  {
@@ -51,11 +51,11 @@ let comidas = [];
   let nuevaComida= {
   nombre:event.target.nombre.value, 
   categoria:event.target.categoria.value, 
-  ingredientes:event.target.ingrediente.value, 
+  ingredientes:event.target.ingredientes.value, 
   provincia:event.target.provincia.value.split(",")
 };
 
-comidas.push(nueva comida)
+comidas.push(nuevacomida)
 mostrarComidas(comidas);
 alert("Su comida fue guardada");
   event.target.reset();
@@ -90,30 +90,23 @@ alert("Su comida fue guardada");
   
   
   function buscar() {
-  let comidasFiltradas = comidas.filter(comida => {
-  return comida.nombre.includes (busqueda.value.toLowerCase) () 
-   || ||    comida.provincia.toLowerCase().includes(busqueda.value.toLowerCase() )
-    || ||        comida.categoria.tolowerCase().includes(busqueda.value.tolowerCase() )
-  
-  
-  })
-  mostrarComidas(comidasFiltradas)
+    let texto = busqueda.value.toLowerCase();
+    let comidasFiltradas = comidas.filter(comida => {
+      return comida.nombre.toLowerCase().includes(texto) ||
+             comida.provincia.toLowerCase().includes(texto) ||
+             comida.categoria.toLowerCase().includes(texto);
+    });
+    mostrarComidas(comidasFiltradas);
   }
+  mostrarComidas(comidasFiltradas)
+  
   filtroCategoria.addEventListener("change", filtrar)
   filtroProvincia.addEventListener("change", filtrar)
   busqueda.addEventListener("input", buscar)
 
   
 
-  function actualizarFiltros (){  
-   let categorias = []
-
-   comidas.forEach(comida =>) {
-    categorias.push(comida.categoria)
-   }
-
-  }
-  
+ 
   
   
   
