@@ -17,7 +17,7 @@ let comidas = [];
   const container = document.getElementById('comidaContainer');
  
   function mostrarComidas(lista = comidas) { 
-      comidasContainer.innerHTML = "";
+      container.innerHTML = "";
     
     
       lista.forEach ( comida =>  {
@@ -33,33 +33,32 @@ let comidas = [];
       `;
     }) ;
   }
-
-  
-  const agregarComidaForm = document.getElementById("agregarComidaForm")
  
-  agregarComidaForm.addEventListener"submit", (event) => 
-    event.preventDefault()
+  const agregarComidaForm = document.getElementById("agregarComidaForm");
 
-  const inputsIngredientes = document.querySelectorAll(".ingrediente") ; 
-  let ingredientes = []
-  inputsIngredientes.forEach (input =>  {
-    if (input.value.trim() !== "" ) {
-    ingredientes.push(input.value.trim()); 
-    }
-  }); 
+  agregarComidaForm.addEventListener("submit", (event) => {
+    event.preventDefault();
   
-  let nuevaComida= {
-  nombre:event.target.nombre.value, 
-  categoria:event.target.categoria.value, 
-  ingredientes:event.target.ingredientes.value, 
-  provincia:event.target.provincia.value.split(",")
-};
-
-comidas.push(nuevacomida)
-mostrarComidas(comidas);
-alert("Su comida fue guardada");
-  event.target.reset();
-
+    const inputsIngredientes = document.querySelectorAll(".ingrediente");
+    let ingredientes = [];
+    inputsIngredientes.forEach(input => {
+      if (input.value.trim() !== "") {
+        ingredientes.push(input.value.trim());
+      }
+    });
+  
+    let nuevaComida = {
+      nombre: event.target.nombre.value,
+      categoria: event.target.categoria.value,
+      ingredientes: ingredientes,
+      provincia: event.target.provincia.value.split(",")
+    };
+  
+    comidas.push(nuevaComida);
+    mostrarComidas(comidas);
+    alert("Su comida fue guardada");
+    event.target.reset();
+  });
   const agregarIngredienteBtn = document.getElementById("agregarIngrediente");
   const ingredientesContainer = document.getElementById("contenedorIngredientes");
   
@@ -74,7 +73,7 @@ alert("Su comida fue guardada");
  
  
   const filtroCategoria = document.getElementById("filtroCategoria")
-  const filtroCategoria = document.getElementById("filtroProvincia")
+  const filtroProvincia = document.getElementById("filtroProvincia")
   const busqueda = document.getElementById("buscador")
   
   
@@ -98,7 +97,6 @@ alert("Su comida fue guardada");
     });
     mostrarComidas(comidasFiltradas);
   }
-  mostrarComidas(comidasFiltradas)
   
   filtroCategoria.addEventListener("change", filtrar)
   filtroProvincia.addEventListener("change", filtrar)
