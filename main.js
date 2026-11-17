@@ -14,7 +14,7 @@ fetch('./data/comidas-extended.json')          // Ruta al archivo JSON
 
 let comidas = [];
 
-  const container = document.getElementById('comidaContainer');
+  const comidasContainer = document.getElementById('comidasContainer');
  
   function mostrarComidas(lista = comidas) { 
         comidasContainer.innerHTML = "";
@@ -49,7 +49,7 @@ let comidas = [];
     let nuevaComida = {
       nombre: event.target.nombre.value,
       categoria: event.target.categoria.value,
-      ingredientes: ingredientes,
+      ingredientes: ingredientes
       provincia: event.target.provincia.value.split(",")
     };
   
@@ -90,9 +90,9 @@ let comidas = [];
   function buscar() {
     let texto = busqueda.value.toLowerCase();
     let comidasFiltradas = comidas.filter(comida => {
-      return comida.nombre.toLowerCase().includes(texto) ||
-             comida.provincia.toLowerCase().includes(texto) ||
-             comida.categoria.toLowerCase().includes(texto);
+      return comida.nombre.toLowerCase().includes(busqueda.value.toLowerCase) ||
+            comida.provincia.toLowerCase().includes(busqueda.value.toLowerCase) ||
+             comida.categoria.toLowerCase().includes(busqueda.value.toLowerCase); 
     });
   }
     mostrarComidas(comidasFiltradas);
@@ -101,7 +101,32 @@ let comidas = [];
   filtroProvincia.addEventListener("change", filtrar)
   busqueda.addEventListener("input", buscar)
 
+  function cargarOpcionesFiltros () { 
+    filtrorCategoria.innerHTML= '<option value=""> Todas las Categorias </option> '
+    filtrorProvincia.innerHTML= '<option value=""> Todas las Provincias </option> '
+    let listaCategorias= []
+    let listaProvincias= []
   
+         comidas. forEach(item => <{
+      if (!listaCategorias.includes(item.Categoria)) {
+          listaCategorias.push(item.Categoria);
+      } }
+      if (!listaProvincias.includes(item.Prorvincia)) {
+          listaProvincias.push(item.Provincia)
+      }
+    )
+  }
+
+  categorias.forEach(categoria =>{
+  filtroCategoria.innerHTML += `<option value="categoria">{categoria}</option>`
+})
+
+  provincias.forEach(provincia => {
+  filtroProvincia.innerHTML += `<option value="provincia">{provincia}</option>`;
+});
+
+
+   
 
   
 
