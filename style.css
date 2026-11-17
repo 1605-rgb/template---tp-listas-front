@@ -126,7 +126,7 @@ body {
 
 #agregarComifaForm{
   background-color: rgb(244, 244, 192);
-  border: 1px solid #dfdfb3;
+  border: 1px solid #f5f5dc;
   border-radius: 14px;
   padding: 30px;
   box-shadow: 0 8px 20px rgba(43, 33, 31, 0.08);
@@ -135,44 +135,59 @@ body {
   gap: 12px;
 }
 
-.addFood form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+#agregarComidaForm h2 {
+  text-align: center;
+  color: #833939;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #c4685c;
 }
 
-.addFood label {
-  font-weight: bold;
-  font-size: 14px;
+#agregarComidaForm label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2b211f14;
+  margin-top: 4px;
 }
 
-.addFood input {
-  padding: 10px;
+#agregarComidaForm input {
+  width: 100%;
+  padding: 11px 14px;
   border: 1px solid #ccc;
-  border-radius: 6px;
+  border-radius: 8px;
+  background-color: #dbc7c7;
+  color: #2b211f14;
+  font-size: 0.95rem;
+}
+
+#agregarComidaForm  {
+  border-color: #833939; 
+  background-color: #ffffff
 }
 
 .contenedor-ingredientes {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px; 
 }
 
-button {
+#agregarComidaForm button {
   padding: 12px;
-  border: none;
-  border-radius: 6px;
+  border-radius: 8x;
   cursor: pointer;
-  font-weight: bold;
+  font-weight: 600; 
+  font-size: 0.95rem; 
 }
 
-button[type="button"] {
-  background-color: #3498db;
-  color: white;
+#agregarIngrediente {
+  background-color: #d9a79c; 
+  color: #833939; 
+  border: 1.5px solid #833939;
 }
 
-button[type="button"]:hover {
-  background-color: #2980b9;
+#agregarIngrediente:hover{
+  background-color: #e6ced1;
 }
 
 button[type="submit"] {
