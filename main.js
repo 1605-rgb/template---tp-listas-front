@@ -17,9 +17,8 @@ let comidas = [];
   const container = document.getElementById('comidaContainer');
  
   function mostrarComidas(lista = comidas) { 
-      container.innerHTML = "";
-    
-    
+        comidasContainer.innerHTML = "";
+  
       lista.forEach ( comida =>  {
       comidasContainer.innerHTML += `
          <article class="card">
@@ -95,12 +94,14 @@ let comidas = [];
              comida.provincia.toLowerCase().includes(texto) ||
              comida.categoria.toLowerCase().includes(texto);
     });
-    mostrarComidas(comidasFiltradas);
   }
-  
+    mostrarComidas(comidasFiltradas);
+   
   filtroCategoria.addEventListener("change", filtrar)
   filtroProvincia.addEventListener("change", filtrar)
   busqueda.addEventListener("input", buscar)
+
+  
 
   
 
