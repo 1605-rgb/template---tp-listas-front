@@ -107,23 +107,23 @@ let comidas = [];
     let listaCategorias= []
     let listaProvincias= []
   
-         comidas. forEach(item => <{
+         comidas.forEach(item => <{
       if (!listaCategorias.includes(item.Categoria)) {
           listaCategorias.push(item.Categoria);
-      } }
+      }
       if (!listaProvincias.includes(item.Prorvincia)) {
           listaProvincias.push(item.Provincia)
       }
-    )
-  }
+         }); 
 
   categorias.forEach(categoria =>{
   filtroCategoria.innerHTML += `<option value="categoria">{categoria}</option>`
-})
+}); 
 
   provincias.forEach(provincia => {
   filtroProvincia.innerHTML += `<option value="provincia">{provincia}</option>`;
 });
+  }
 
 
    
