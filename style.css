@@ -1,13 +1,14 @@
 *{
     box-sizing: border-box;
     margin: 0;
-    padding: 0px;
+    padding: 0; 
 }
 
 body {
-  background-color: beige;
-  color: #333;
-  padding-bottom: 50px; 
+  background-color: #f5efe6;
+  color: #2c1810;
+  padding: 20px 20px 50px; 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 
@@ -16,11 +17,11 @@ body {
   gap: 15px;
   flex-wrap: wrap;
   justify-content: center;
-  background: #bd4a4a;
-  padding: 22px 30px;
-  border-radius: 10px;
+  background-color: #6b1d2f;
+  border-radius: 12px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
   margin-bottom: 30px;
+  max-width: 1200px;
 }
 
 .filtros input, 
@@ -30,7 +31,7 @@ body {
   border-radius: 8px;
   font-size: 0.95rem;
   background-color: #c2b9b9;
-  
+  color: #2c1810;  
 }
 
 .filtros input {
@@ -47,27 +48,27 @@ body {
 .filtros input:focus,
 .filtros select:focus {
   border-color: #d9a79c;
-  box-shadow: 0 0 0 3px rgba(247, 241, 232, 0.25);
+  box-shadow: 0 0 0 3px #f5efe640;
 }
 
 
 
-.comida-container {
+#comidaContainer {
  display: grid;
  margin: 35px auto;
  gap: 24px;
  max-width: 1200px;
  background-color: aliceblue;
  border-radius: 8px;
- padding: 0 20px;
- grid-template-columns: repeat(auto - fill, minmax (250px, 1fr)) ; 
+ padding: 0 10px;
+ grid-template-columns: repeat(auto-fill, minmax (250px, 1fr)) ; 
 }
 
 .card{
-  background-color: #c05c5c;
+  background-color: #fdfaf5;
   border-radius: 12px;
-  border: 1px solid #ddddb6;
-  border-top: 5px solid #833939;
+  border: 1px solid #e2d5c3;
+  border-top: 5px solid #6b1d2f;
   padding: 22px;
   box-shadow: 0 6px 15px #2b211f12;
   display: flex;
@@ -81,13 +82,13 @@ body {
 }
 
 .card h2 {
-  color: #833939;
+  color: #6b1d2f;
   font-size: 1.35rem; 
   margin-bottom: 2px;
 }
 
 .card p {
-  color: #555;
+  color: #5c463c;
   font-size: 0.95rem;
   font-weight: 500;
 }
@@ -95,12 +96,12 @@ body {
 .card .categoria {
   align-self: flex-start;
   display: inline-block;
-  background-color: #c4685c;
-  color: #9e3a3a;
+  background-color: #6b1d2f;
+  color: #fdfaf5;
   padding: 4px 12px;
   border-radius: 20px;
   font-size: 0.8rem;
-  font-weight: 700; 
+  font-weight: 600; 
   letter-spacing: 0.3px;
 }
 
@@ -109,27 +110,23 @@ body {
   padding-left: 18px;
   font-size: 0.92rem;
   line-height: 1.5;
-  border-top: 1px dashed beige;
-  padding-top: 10px;
-  color: #333;
+  border-top: 1px dashed #d8c8b8;
+  padding-top: 12px;
+  color: #2c1810; 
 }
 
 
 .addFood {
   max-width: 520px;
   margin: 45px auto 0 auto;
-  background: #ffffff;
-  padding: 0.20px;
-  border-radius: 10px;
+  background-color: #fdfaf5; 
+  padding: 30px;
+  border-radius: 12px;
+  border-top: 6px solid #6b1d2f; 
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-#agregarComifaForm{
-  background-color: rgb(244, 244, 192);
-  border: 1px solid #f5f5dc;
-  border-radius: 14px;
-  padding: 30px;
-  box-shadow: 0 8px 20px rgba(43, 33, 31, 0.08);
+#agregarComidaForm{
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -137,35 +134,37 @@ body {
 
 #agregarComidaForm h2 {
   text-align: center;
-  color: #833939;
+  color: #6b1d2f; 
   font-size: 1.5rem;
   margin-bottom: 10px;
   padding-bottom: 10px;
-  border-bottom: 2px solid #c4685c;
+  border-bottom: 2px solid #d8c8b8; 
 }
 
 #agregarComidaForm label {
   font-size: 0.9rem;
-  font-weight: 600;
-  color: #2b211f14;
+  font-weight: 700;
+  color: #6b1d2f; 
   margin-top: 4px;
 }
 
 #agregarComidaForm input {
   width: 100%;
   padding: 11px 14px;
-  border: 1px solid #ccc;
+  border: 1px solid #d8c8b8; 
   border-radius: 8px;
-  background-color: #dbc7c7;
-  color: #2b211f14;
+  background-color: #ffffff;
+  color: #2c1810; 
   font-size: 0.95rem;
 }
 
-#agregarComidaForm  {
+#agregarComidaForm input:focus {
   border-color: #833939; 
-  background-color: #ffffff
+  background-color: #ffffff; 
+  box-shadow: 0 0 0 3px #6b1d2f1f;
 }
 
+#contenedorIngredientes, 
 .contenedor-ingredientes {
   display: flex;
   flex-direction: column;
@@ -181,7 +180,7 @@ body {
 }
 
 #agregarIngrediente {
-  background-color: #d9a79c; 
+  background-color: #f5efe6; 
   color: #833939; 
   border: 1.5px solid #833939;
 }
@@ -193,9 +192,9 @@ body {
 button[type="submit"] {
   background-color: #833939; 
   color: white;
-  margin-top: 10px;
+  margin-top: 6px;
 }
 
 button[type="submit"]:hover {
-  background-color: #833939; 
+  background-color: #4f1321; 
 }
