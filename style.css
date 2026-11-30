@@ -191,11 +191,11 @@ body {
 }
 
 button[type="submit"] {
-  background-color: #2ecc71;
+  background-color: #833939; 
   color: white;
   margin-top: 10px;
 }
 
 button[type="submit"]:hover {
-  background-color: #27ae60;
+  background-color: #833939; 
 }
