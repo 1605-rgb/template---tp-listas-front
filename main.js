@@ -79,10 +79,10 @@ fetch('./data/comidas-extended.json')          // Ruta al archivo JSON
   
    function filtrar() {
     let comidasFiltradas = comidas.filter(comida =>{
-      return comida.categoria.includes(filtroCategoria.value)
-            &&comida.provincia.includes(filtroProvincia.value)
-  
-   })
+      const coincideCategoria = filtroCategoria.value === "" ||comida.categoria === filtroCategoria.value; 
+      const coincideProvincia = filtroProvincia.value === "" ||comida.provincia.toString().includes(filtroProvincia.value);
+           return coincideCategoria && coincideProvincia;
+  }); 
    
    mostrarComidas(comidasFiltradas)
   }
@@ -95,8 +95,8 @@ fetch('./data/comidas-extended.json')          // Ruta al archivo JSON
              comida.provincia.toString().includes(texto) ||
              comida.categoria.toLowerCase().includes(texto); 
     });
+     mostrarComidas(comidasFiltradas);
   }
-    mostrarComidas(comidasFiltradas);
     
   filtroCategoria.addEventListener("change", filtrar)
   filtroProvincia.addEventListener("change", filtrar)
@@ -105,17 +105,21 @@ fetch('./data/comidas-extended.json')          // Ruta al archivo JSON
   function cargarOpcionesFiltros () {
     filtroCategoria.innerHTML= '<option value=""> Todas las Categorias </option> '
     filtroProvincia.innerHTML= '<option value=""> Todas las Provincias </option> '
-    let listaCategorias= []
-    let listaProvincias= []
+    let listaCategorias= [];
+    let listaProvincias= [];
   
          comidas.forEach(item => {
       if (!listaCategorias.includes(item.categoria)) {
           listaCategorias.push(item.categoria);
       }
-      if (!listaProvincias.includes(item.prorvincia)) {
-          listaProvincias.push(item.provincia)
+      
+      const provs = Array.isArray(item.provincia) ? item.provincia : [item.provincia];
+    provs.forEach(prov => {
+      if (prov && !listaProvincias.includes(prov)) {
+        listaProvincias.push(prov);
       }
-         }); 
+    });
+  });
 
   listaCategorias.forEach(categoria =>{
   filtroCategoria.innerHTML += `<option value="${categoria}">${categoria}</option>`;
